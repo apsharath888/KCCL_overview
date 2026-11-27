@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>KCCL Control Dashboard</title>
+<style>
+:root{--bg:#EDF0EE;--sf:#FFFFFF;--sf2:#F3F6F4;--bd:#DFE5E2;--tx:#16201D;--mu:#66736F;--ac:#0F766E;--ok:#0B8A5F;--wn:#B26A00;--er:#C93B2B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="ocean"]{--bg:#EAF2F8;--sf:#FFFFFF;--sf2:#F2F7FB;--bd:#D5E2EC;--tx:#152838;--mu:#60788A;--ac:#1676A3;--ok:#13815E;--wn:#A55C0A;--er:#B83F42}
+:root[data-theme="violet"]{--bg:#F2EFF8;--sf:#FFFFFF;--sf2:#F7F5FB;--bd:#E2DDED;--tx:#282238;--mu:#777087;--ac:#7650B8;--ok:#16815F;--wn:#A65B15;--er:#C04556}
+:root[data-theme="midnight"]{color-scheme:dark;--bg:#0E1318;--sf:#171F27;--sf2:#1E2832;--bd:#2B3944;--tx:#EEF3F7;--mu:#9BAAB6;--ac:#65C8AE;--ok:#48C79A;--wn:#E6AD55;--er:#F18C8D}
+:root[data-theme="grandline"]{--bg:#EAF5F2;--sf:#FFFEF7;--sf2:#F4F8F2;--bd:#CFE1DE;--tx:#153446;--mu:#567681;--ac:#D84B32;--ok:#14815F;--wn:#B66B14;--er:#BE3D3D}
+:root[data-theme="strawhats"]{color-scheme:dark;--bg:#101D30;--sf:#172844;--sf2:#1E3253;--bd:#34465D;--tx:#F4F6FB;--mu:#B3C1D4;--ac:#F27A45;--ok:#5AC99A;--wn:#F3BC55;--er:#FF8F7C}
+:root[data-font="serif"] body{font-family:Georgia,"Times New Roman",serif}
+:root[data-size="small"] main{zoom:.92}:root[data-size="large"] main{zoom:1.12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}code,.m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.app{display:grid;grid-template-columns:184px 1fr;min-height:100vh}
+aside#nav{border-right:1px solid var(--bd);padding:14px 8px;font-size:12.5px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-weight:650;font-size:13.5px;padding:0 8px 10px;letter-spacing:.2px}.lb{color:var(--mu);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;padding:10px 8px 3px}
+.nv{gap:10px;display:flex;justify-content:space-between;align-items:flex-start;line-height:1.35;width:100%;background:none;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;text-align:left;color:var(--mu)}
+.nv:hover{background:var(--sf2);color:var(--tx)}.nv.on{background:var(--sf2);color:var(--tx)}.nv i{flex:none;font-style:normal;font-size:11px;color:var(--mu)}
+main{padding:20px 28px 40px;max-width:1760px;width:100%}
+.hd{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.sr{flex:1;position:relative}.sr input{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 36px 8px 11px;outline:none}.sr input:focus{border-color:var(--ac)}
+.sr kbd{position:absolute;right:9px;top:8px;border:1px solid var(--bd);border-radius:4px;padding:0 5px;font-size:11px;color:var(--mu)}
+.ib{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:7px 11px;cursor:pointer}
+.apanel{position:fixed;right:16px;top:60px;z-index:45;width:250px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:12px}
+.apanel label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}.apanel label:first-child{margin-top:0}.apanel select{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:7px 10px}
+h1{font-size:20px;margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);font-weight:600;margin:24px 0 8px}
+.sub{color:var(--mu);margin:2px 0 16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.k{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}.k b{font-size:24px;font-weight:600;display:block;line-height:1.1}.k span{color:var(--mu);font-size:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:600;text-align:left;padding:8px 14px;border-bottom:1px solid var(--bd)}
+td{padding:9px 14px;border-bottom:1px solid var(--bd);vertical-align:top}tr:last-child td{border:0}tbody tr:hover{background:var(--sf2)}
+.c{display:inline-block;border-radius:5px;padding:0 7px;font-size:11.5px;background:var(--sf2);color:var(--mu);margin-right:4px;line-height:1.6}
+.c.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.c.wn{color:var(--wn);background:color-mix(in srgb,var(--wn) 15%,transparent)}.c.er{color:var(--er);background:color-mix(in srgb,var(--er) 15%,transparent)}.c.ac{color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.cp{cursor:copy;border-bottom:1px dotted var(--mu)}.mu{color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.col{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 14px}.col h3{margin:0 0 6px;font-size:12px;color:var(--mu);font-weight:600}
+.it{padding:6px 0;border-bottom:1px solid var(--bd)}.it:last-child{border:0}
+.ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;align-items:center}.lb2{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.6px;width:70px}
+.fc{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:1px 11px;cursor:pointer;color:var(--mu);font-size:13px}.fc:hover{color:var(--tx)}.fc.on{background:var(--ac);border-color:var(--ac);color:#fff}.fc i{font-style:normal;opacity:.75;font-size:11px}h2 .fc{text-transform:none;letter-spacing:0;margin-left:8px}
+.sv{columns:2 340px;column-gap:12px}.sv .card{break-inside:avoid;margin-bottom:12px;overflow:hidden}.svh{padding:9px 14px;border-bottom:1px solid var(--bd)}.svh span{color:var(--mu);font-size:12px}.svr{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:10px;padding:7px 14px;border-bottom:1px solid var(--bd)}.svt{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);background:var(--sf2)}.svt span:not(:first-child){text-align:right}.svr:last-child{border:0}.svr span:first-child{overflow-wrap:anywhere}.svr b{font-weight:600;white-space:nowrap;text-align:right}.svr.ex span:first-child{padding-left:14px;color:var(--mu)}
+@media(max-width:760px){.lb2{width:100%}.app{grid-template-columns:1fr}aside#nav{position:static;height:auto;display:flex;gap:6px;overflow-x:auto;border:0;border-bottom:1px solid var(--bd);padding:10px}.logo,.lb{display:none}.nv{white-space:nowrap;width:auto;gap:6px}main{padding:14px}.two{grid-template-columns:1fr}.apanel{left:12px;right:12px;width:auto}}
+.h1m{margin-bottom:16px}
+.ov{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:0 20px;align-items:start}
+.ov table,.gg table{min-width:0}.ov td,.gg td{overflow-wrap:anywhere}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:0 18px;align-items:start}.gg .full{grid-column:1/-1}
+.k{border-left:3px solid var(--ac)}.card,.col,.k{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+@media(max-width:1180px){.ov{grid-template-columns:1fr}}
+@media(max-width:760px){.gg{grid-template-columns:1fr}}
+</style></head><body><div class="app"><aside id="nav"></aside><main>
+<div class="hd"><div class="sr"><input id="q" placeholder="Search hosts, vendors, domains, gateways…" autocomplete="off"><kbd>/</kbd></div><span id="st" class="mu m"></span><button class="ib" id="rf">Refresh</button><button class="ib" id="apb" aria-expanded="false">Appearance</button></div>
+<div class="apanel" id="ap" hidden><label for="th">Theme</label><select id="th"><option value="sage">Sage</option><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="midnight">Midnight</option><option value="grandline">Grand Line</option><option value="strawhats">Straw Hats</option></select><label for="fo">Font</label><select id="fo"><option value="default">Theme default</option><option value="serif">Serif</option></select><label for="sz">Text size</label><select id="sz"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div>
+<div id="v"></div></main></div>
+<script>
+(function(){
+const C=(id,cat,nm,host,d,o)=>Object.assign({id,cat,nm,host,d},o||{});
+let M={};
+let D=[];
+let E={};
+const GR=[["CAS servers",["CAS"]],["Messaging",["SMS","Email"]],["Payment gateways",["Payment"]],["OTT & IPTV",["OTT","IPTV"]],["GST e-invoicing",["GST"]],["Other",["Other"]]];
+let all=[];
+const $=id=>document.getElementById(id);let cur="Overview";
+const gOf=r=>GR.find(g=>g[1].includes(r.cat))[0],vd=r=>r.nm.split(/[ (_–]/)[0];
+const cp=t=>`<code class="cp" data-c="${t}" title="Click to copy">${t}</code>`;
+const chips=r=>(r.pr?'<span class="c ok">primary</span>':"")+((r.np||/TEST|STAGING/.test(r.nm))?'<span class="c wn">non-prod</span>':"");
+const kp=a=>`<div class="kp">${a.map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
+function nav(){$("nav").innerHTML='<div class="logo">KCCL Control</div><button class="nv'+(cur==="Overview"?" on":"")+'" data-g="Overview">Overview</button><button class="nv'+(cur==="Explorer"?" on":"")+'" data-g="Explorer">Explorer</button><button class="nv'+(cur==="Servers"?" on":"")+'" data-g="Servers">Servers</button><button class="nv'+(cur==="APIs"?" on":"")+'" data-g="APIs">Third-party APIs</button><div class="lb">Instances</div>'+Object.keys(E).map(k=>`<button class="nv${cur===k?" on":""}" data-g="${k}"><span>${k.replace(/_/g,"_<wbr>")}</span><i>${E[k].length}</i></button>`).join("")}
+let SV=[];
+const svCard=g=>{const n=g[2].filter(r=>r[0].indexOf("Extra")!==0).length;return `<div class="card"><div class="svh"><b>${g[0]}</b> <span>${n} server${n>1?"s":""}</span><div class="mu m">${g[1]}</div></div><div class="svr svt"><span>Server</span><span>Disk</span><span>RAM</span></div>${g[2].map(r=>`<div class="svr${r[0].indexOf("Extra")===0?" ex":""}"><span>${r[0]}</span><b>${r[1]}</b><b>${r[2]}</b></div>`).join("")}</div>`};
+const srv=()=>`<h1>Servers</h1><p class="sub">Total disk and RAM per server, rounded · grouped by instance</p><div class="sv">${SV.map(svCard).join("")}</div>`;
+let TP=[];
+const api=()=>`<h1>Third-party APIs</h1><p class="sub">External services integrated with each instance</p>`+kp([[TP.length,"APIs"],[new Set(TP.flatMap(a=>a[2].map(u=>u[0]))).size,"Instances using"]])+`<h2>Provided APIs</h2><div class="card"><table><thead><tr><th>API</th><th>Purpose</th><th>Used by</th></tr></thead><tbody>${TP.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2].map(u=>`<span class="c ${u[2]?"ac":""}"${u[2]?` data-g="${u[0]}" style="cursor:pointer"`:""}>${u[0]}</span> <span class="mu m">${u[1]}</span>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`;
+function over(){const n=k=>all.filter(r=>r.cat===k).length;
+return `<h1 class="h1m">Overview</h1>`+
+kp([[Object.keys(E).length,"Live instances"],[D.length,"Domains"],[n("CAS"),"CAS servers"],[all.filter(r=>r.m==="LCO").length,"LCO gateways"],[all.filter(r=>r.m==="Customer").length,"Customer gateways"]])+
+`<div class="ov"><div><h2>CAS and payment gateways by instance</h2><div class="card"><table><thead><tr><th>Instance</th><th>CAS / DRM</th><th>LCO PG</th><th>Customer PG</th></tr></thead><tbody>${Object.keys(E).map(e=>{const f=m=>E[e].filter(r=>r.m===m).map(r=>`<span class="c ${(r.np||/TEST|STAGING/.test(r.nm))?"wn":"ac"}">${r.nm}</span>`).join("")||'<span class="c er">none</span>';const cs=E[e].filter(r=>r.cat==="CAS"||r.cat==="IPTV").map(r=>`<span class="c${r.pr?" ok":""}">${r.cat==="IPTV"?"KEE IPTV":r.nm}</span>`).join("")||'<span class="mu">—</span>';return`<tr><td>${e}<div class="mu m">${M[e][0]}</div></td><td>${cs}</td><td>${f("LCO")}</td><td>${f("Customer")}</td></tr>`}).join("")}</tbody></table></div></div>`+
+`<div><h2>All KCCL domains</h2><div class="card"><table><thead><tr><th>Sub-domain</th><th>Instance</th><th>Type</th></tr></thead><tbody>${D.map(d=>`<tr${d[3]?` data-g="${d[3]}" style="cursor:pointer"`:""}><td>${cp(d[0])}</td><td>${d[1]}</td><td><span class="c ${d[2]==="UAT"?"wn":"ok"}">${d[2]}</span></td></tr>`).join("")}</tbody></table></div></div></div>`}
+function inst(e){const r=E[e],n=k=>r.filter(x=>x.cat===k).length;
+let h=`<div class="ih"><h1>${e}</h1><span class="c ok">Production</span></div><p class="sub">${cp(M[e][0])}</p>`+kp([[n("CAS"),"CAS servers"],[n("SMS")+n("Email"),"Messaging"],[r.filter(x=>x.m==="LCO").length,"LCO gateways"],[r.filter(x=>x.m==="Customer").length,"Customer gateways"]]);
+h+='<div class="gg">';GR.forEach(g=>{const rows=r.filter(x=>g[1].includes(x.cat));if(!rows.length)return;
+h+=`<div${g[0]==="Payment gateways"?' class="full"':""}><h2>${g[0]}</h2>`;
+if(g[0]==="Payment gateways"){const col=m=>`<div class="col"><h3>${m.toUpperCase()} PORTAL</h3>${rows.filter(x=>x.m===m).map(x=>`<div class="it"><b>${x.nm}</b> ${chips(x)}<div class="mu m">${x.host} · ${x.d} · ID ${x.id}</div></div>`).join("")||'<span class="c er">No gateway mapped</span>'}</div>`;h+=`<div class="two">${col("LCO")}${col("Customer")}</div>`}
+else h+=`<div class="card"><table><thead><tr><th>ID</th><th>Name</th><th>Host / Endpoint</th><th>Details</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="mu">${x.id}</td><td>${x.nm} ${g[0]==="Messaging"?`<span class="c">${x.cat}</span>`:""}${chips(x)}</td><td>${cp(x.host)}</td><td class="mu">${x.d}</td></tr>`).join("")}</tbody></table></div>`;h+="</div>"});
+h+="</div>";return h}
+function srch(s){const t=s.toLowerCase(),rows=all.filter(r=>(r.nm+r.host+r.d+r.cat+r.env+(r.m||"")+M[r.env][0]).toLowerCase().includes(t));
+return `<h1>Search</h1><p class="sub">${rows.length} result${rows.length===1?"":"s"} for “${s.replace(/</g,"&lt;")}”</p><div class="card"><table><thead><tr><th>Instance</th><th>Type</th><th>Name</th><th>Host</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr data-g="${r.env}" style="cursor:pointer"><td>${r.env}<div class="mu m">${M[r.env][0]}</div></td><td><span class="c">${r.cat}</span>${r.m?`<span class="c ac">${r.m}</span>`:""}</td><td>${r.nm} ${chips(r)}</td><td>${cp(r.host)}</td><td class="mu">${r.d}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">No matches</td></tr>'}</tbody></table></div>`}
+let F={cat:"All",portal:"All",vendor:"All",env:"All"};
+function expl(){
+const ch=(k,v,l,n)=>`<button class="fc${F[k]===v?" on":""}" data-f="${k}|${v}">${l}${n==null?"":` <i>${n}</i>`}</button>`;
+const byEnv=all.filter(r=>F.env==="All"||r.env===F.env);
+const base=byEnv.filter(r=>F.cat==="All"||gOf(r)===F.cat);
+const rows=base.filter(r=>(F.portal==="All"||r.m===F.portal)&&(F.vendor==="All"||vd(r)===F.vendor));
+const vc={};base.forEach(r=>{const k=vd(r);vc[k]=(vc[k]||0)+1});
+let h=`<h1>Explorer</h1><p class="sub">Filter every setup row across all instances</p>`;
+h+=`<div class="fl"><span class="lb2">Instance</span>${ch("env","All","All")}${Object.keys(E).map(e=>ch("env",e,e)).join("")}</div>`;
+h+=`<div class="fl"><span class="lb2">Category</span>${ch("cat","All","All",byEnv.length)}${GR.map(g=>ch("cat",g[0],g[0],byEnv.filter(r=>gOf(r)===g[0]).length)).join("")}</div>`;
+if(F.cat==="All"||F.cat==="Payment gateways")h+=`<div class="fl"><span class="lb2">Portal</span>${ch("portal","All","All")}${["LCO","Customer"].map(m=>ch("portal",m,m,base.filter(r=>r.m===m).length)).join("")}</div>`;
+if(F.cat!=="All")h+=`<div class="fl"><span class="lb2">Vendor</span>${ch("vendor","All","All")}${Object.keys(vc).sort().map(v=>ch("vendor",v,v,vc[v])).join("")}</div>`;
+h+=`<h2>${rows.length} result${rows.length===1?"":"s"}<button class="fc" data-f="reset|1">Clear filters</button></h2>`;
+h+=`<div class="card"><table><thead><tr><th>Instance</th><th>Type</th><th>Name</th><th>Host</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr data-g="${r.env}" style="cursor:pointer"><td>${r.env}<div class="mu m">${M[r.env][0]}</div></td><td><span class="c">${r.cat}</span>${r.m?`<span class="c ac">${r.m}</span>`:""}</td><td>${r.nm} ${chips(r)}</td><td>${cp(r.host)}</td><td class="mu">${r.d}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">No matches</td></tr>'}</tbody></table></div>`;
+return h}
+function R(){if(!["Overview","Explorer","Servers","APIs"].includes(cur)&&!E[cur])cur="Overview";nav();const s=$("q").value.trim();$("v").innerHTML=s?srch(s):(cur==="Overview"?over():cur==="Explorer"?expl():cur==="Servers"?srv():cur==="APIs"?api():inst(cur))}
+document.addEventListener("click",e=>{
+if(e.target.closest("#apb")){const p=$("ap");p.hidden=!p.hidden;$("apb").setAttribute("aria-expanded",!p.hidden);return}
+if(e.target.closest("#ap"))return;
+if(!$("ap").hidden){$("ap").hidden=true;$("apb").setAttribute("aria-expanded","false")}
+const c=e.target.closest(".cp");if(c){try{navigator.clipboard.writeText(c.dataset.c);const o=c.textContent;c.textContent="copied";setTimeout(()=>c.textContent=o,700)}catch(x){}e.stopPropagation();return}
+const f=e.target.closest("[data-f]");if(f){const p=f.dataset.f.split("|");if(p[0]==="reset")F={cat:"All",portal:"All",vendor:"All",env:"All"};else{F[p[0]]=p[1];if(p[0]==="cat"){F.vendor="All";F.portal="All"}}R();return}
+const g=e.target.closest("[data-g]");if(g){cur=g.dataset.g;$("q").value="";R();window.scrollTo(0,0)}});
+$("q").addEventListener("input",R);
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("q")&&document.activeElement.tagName!=="SELECT"){e.preventDefault();$("q").focus()}if(e.key==="Escape"){$("q").value="";$("q").blur();R()}});
+
+const API_URL="https://script.google.com/macros/s/AKfycbyEY1KboW6i_bWcQSV4Dy6JtPXjJ2Qjm-8UeBNppQmYqDVILGDVGr8JIUwbyW6bPbQ/exec",API_TOKEN="kccl-xyz-123",CK="kccl-dash-data";
+let lastT=0;
+const sy=v=>String(v==null?"":v).trim().toUpperCase()==="Y";
+const grp=(a,k)=>{const m=new Map();(a||[]).forEach(r=>{if(!m.has(r[k]))m.set(r[k],[]);m.get(r[k]).push(r)});return m};
+const st=t=>{$("st").textContent=t};
+const hm=t=>new Date(t).toLocaleString([],{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+function build(j){
+M={};(j.Config||[]).forEach(r=>{M[r.Instance]=[r.Domain,r.DisplayLabel||r.Instance]});
+D=(j.Domains||[]).map(r=>[r.Domain,r.Label,r.Environment,r.Instance||""]);
+E={};grp(j.Integrations,"Instance").forEach((rows,inst)=>{
+E[inst]=rows.map(r=>{const o={};if(sy(r.Primary))o.pr=1;if(sy(r.NonProd))o.np=1;if(r.Mode)o.m=r.Mode;
+const id=/^\d+$/.test(r.SourceIDs)?Number(r.SourceIDs):r.SourceIDs;return C(id,r.Category,r.Name,r.Host,r.Details,o)});
+if(!M[inst])M[inst]=["—",inst]});
+all=Object.entries(E).flatMap(([e,r])=>r.map(x=>Object.assign({env:e},x)));
+SV=[];grp(j.Servers,"Instance").forEach((rows,inst)=>SV.push([inst,rows[0].Domain,rows.map(r=>[r.Server,r.Disk,r.RAM])]));
+TP=[];grp(j.ThirdParty_APIs,"API").forEach((rows,api)=>TP.push([api,rows[0].Purpose,rows.map(r=>[r.Instance,r.Domain,E[r.Instance]?1:0])]));
+if(F.env!=="All"&&!E[F.env])F.env="All"}
+async function load(){
+st("Loading…");$("rf").disabled=true;
+const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
+try{
+const res=await fetch(API_URL+"?token="+encodeURIComponent(API_TOKEN),{signal:ac.signal});
+const j=await res.json();
+if(!j||!j.ok||!j.Integrations)throw new Error(j&&j.error?j.error:"unexpected response");
+build(j);lastT=Date.now();
+try{localStorage.setItem(CK,JSON.stringify({t:lastT,j:j}))}catch(e){}
+st("Updated "+hm(lastT));R()
+}catch(err){
+const msg=String(err&&err.message||err).replace(/</g,"&lt;");
+if(all.length){st("Couldn’t refresh · showing data saved "+hm(lastT))}
+else{st("Load failed");$("v").innerHTML='<h1>Couldn’t load data</h1><p class="sub">'+msg+(msg==="unauthorized"?" — check the token in the script and the dashboard.":"")+'</p><button class="ib" id="rt">Try again</button>'}
+}finally{clearTimeout(to);$("rf").disabled=false}}
+function init(){
+$("rf").onclick=load;
+$("v").addEventListener("click",e=>{if(e.target.id==="rt")load()});
+try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c&&c.j&&c.j.Integrations){build(c.j);lastT=c.t;st("Saved data · "+hm(c.t))}}catch(e){}
+if(all.length)R();else{nav();$("v").innerHTML='<h1>KCCL Control</h1><p class="sub">Loading data from Google Sheet…</p>'}
+load()}
+const APK="kccl-dash-ap";function gA(){try{return JSON.parse(localStorage.getItem(APK)||"{}")}catch(e){return{}}}
+function sA(a){try{localStorage.setItem(APK,JSON.stringify(a))}catch(e){}}
+function aA(){const a=gA(),r=document.documentElement;r.setAttribute("data-theme",a.theme||"sage");r.setAttribute("data-font",a.font||"default");r.setAttribute("data-size",a.size||"medium");$("th").value=a.theme||"sage";$("fo").value=a.font||"default";$("sz").value=a.size||"medium"}
+[["th","theme"],["fo","font"],["sz","size"]].forEach(p=>$(p[0]).onchange=function(){const a=gA();a[p[1]]=this.value;sA(a);aA()});
+aA();init();})();
+</script></body></html>
