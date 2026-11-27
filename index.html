@@ -14,7 +14,7 @@ button,input,select{font:inherit;color:inherit}code,.m{font-family:ui-monospace,
 aside#nav{border-right:1px solid var(--bd);padding:14px 8px;font-size:12.5px;position:sticky;top:0;height:100vh;overflow:auto}
 .logo{font-weight:650;font-size:13.5px;padding:0 8px 10px;letter-spacing:.2px}.lb{color:var(--mu);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;padding:10px 8px 3px}
 .nv{gap:10px;display:flex;justify-content:space-between;align-items:flex-start;line-height:1.35;width:100%;background:none;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;text-align:left;color:var(--mu)}
-.nv:hover{background:var(--sf2);color:var(--tx)}.nv.on{background:var(--sf2);color:var(--tx)}.nv i{flex:none;font-style:normal;font-size:11px;color:var(--mu)}
+.nv:hover{background:var(--sf2);color:var(--tx)}.nv.on{background:var(--tx);color:var(--bg);font-weight:700}.nv.on i{color:var(--bg);opacity:.8}.nv i{flex:none;font-style:normal;font-size:11px;color:var(--mu)}
 main{padding:20px 28px 40px;max-width:1760px;width:100%}
 .hd{display:flex;gap:10px;align-items:center;margin-bottom:18px}
 .sr{flex:1;position:relative}.sr input{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 36px 8px 11px;outline:none}.sr input:focus{border-color:var(--ac)}
@@ -46,6 +46,27 @@ td{padding:9px 14px;border-bottom:1px solid var(--bd);vertical-align:top}tr:last
 .k{border-left:3px solid var(--ac)}.card,.col,.k{box-shadow:0 1px 2px rgba(0,0,0,.05)}
 @media(max-width:1180px){.ov{grid-template-columns:1fr}}
 @media(max-width:760px){.gg{grid-template-columns:1fr}}
+@media(max-width:760px){
+.app{grid-template-rows:auto 1fr}aside#nav{align-items:flex-start;align-self:start;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 10px;font-size:13px;scrollbar-width:none}
+aside#nav::-webkit-scrollbar{display:none}
+.nv{flex:none;padding:8px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);align-items:center}
+.nv.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}.nv.on i{color:var(--bg)}
+.nv span{flex:none;display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{min-width:0;padding:12px 12px 32px}
+.hd{flex-wrap:wrap;gap:8px}.sr{flex:1 1 100%}.sr input{font-size:16px;padding:10px 36px 10px 12px}.sr kbd{display:none}
+#st{flex:1;min-width:0;font-size:11px}.ib{padding:9px 12px}
+.apanel{top:auto;bottom:12px}
+h1{font-size:18px}
+.kp{grid-template-columns:repeat(2,1fr)}.k b{font-size:20px}
+.card table{min-width:0}.card thead{display:none}
+.card tr{display:block;padding:9px 12px;border-bottom:1px solid var(--bd)}.card tr:last-child{border:0}
+.card td{display:block;border:0;padding:2px 0 2px 84px;position:relative;min-height:20px;overflow-wrap:anywhere}
+.card td::before{content:attr(data-l);position:absolute;left:0;top:3px;width:78px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mu)}
+.card td:not([data-l]){padding-left:0}
+.col{padding:10px 12px}
+}
+.nv span{overflow-wrap:anywhere}
+.ov .c,.ov td code{white-space:nowrap}
 </style></head><body><div class="app"><aside id="nav"></aside><main>
 <div class="hd"><div class="sr"><input id="q" placeholder="Search hosts, vendors, domains, gateways…" autocomplete="off"><kbd>/</kbd></div><span id="st" class="mu m"></span><button class="ib" id="rf">Refresh</button><button class="ib" id="apb" aria-expanded="false">Appearance</button></div>
 <div class="apanel" id="ap" hidden><label for="th">Theme</label><select id="th"><option value="sage">Sage</option><option value="ocean">Ocean</option><option value="violet">Violet</option><option value="midnight">Midnight</option><option value="grandline">Grand Line</option><option value="strawhats">Straw Hats</option></select><label for="fo">Font</label><select id="fo"><option value="default">Theme default</option><option value="serif">Serif</option></select><label for="sz">Text size</label><select id="sz"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></div>
@@ -63,7 +84,7 @@ const gOf=r=>GR.find(g=>g[1].includes(r.cat))[0],vd=r=>r.nm.split(/[ (_–]/)[0]
 const cp=t=>`<code class="cp" data-c="${t}" title="Click to copy">${t}</code>`;
 const chips=r=>(r.pr?'<span class="c ok">primary</span>':"")+((r.np||/TEST|STAGING/.test(r.nm))?'<span class="c wn">non-prod</span>':"");
 const kp=a=>`<div class="kp">${a.map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
-function nav(){$("nav").innerHTML='<div class="logo">KCCL Control</div><button class="nv'+(cur==="Overview"?" on":"")+'" data-g="Overview">Overview</button><button class="nv'+(cur==="Explorer"?" on":"")+'" data-g="Explorer">Explorer</button><button class="nv'+(cur==="Servers"?" on":"")+'" data-g="Servers">Servers</button><button class="nv'+(cur==="APIs"?" on":"")+'" data-g="APIs">Third-party APIs</button><div class="lb">Instances</div>'+Object.keys(E).map(k=>`<button class="nv${cur===k?" on":""}" data-g="${k}"><span>${k.replace(/_/g,"_<wbr>")}</span><i>${E[k].length}</i></button>`).join("")}
+function nav(){$("nav").innerHTML='<div class="logo">KCCL Control</div><button class="nv'+(cur==="Overview"?" on":"")+'" data-g="Overview">Overview</button><button class="nv'+(cur==="Explorer"?" on":"")+'" data-g="Explorer">Explorer</button><button class="nv'+(cur==="Servers"?" on":"")+'" data-g="Servers">Servers</button><button class="nv'+(cur==="APIs"?" on":"")+'" data-g="APIs">Third-party APIs</button><div class="lb">Instances</div>'+Object.keys(E).map(k=>`<button class="nv${cur===k?" on":""}" data-g="${k}"><span>${innerWidth>760?k.replace(/_/g,"_<wbr>"):k}</span><i>${E[k].length}</i></button>`).join("")}
 let SV=[];
 const svCard=g=>{const n=g[2].filter(r=>r[0].indexOf("Extra")!==0).length;return `<div class="card"><div class="svh"><b>${g[0]}</b> <span>${n} server${n>1?"s":""}</span><div class="mu m">${g[1]}</div></div><div class="svr svt"><span>Server</span><span>Disk</span><span>RAM</span></div>${g[2].map(r=>`<div class="svr${r[0].indexOf("Extra")===0?" ex":""}"><span>${r[0]}</span><b>${r[1]}</b><b>${r[2]}</b></div>`).join("")}</div>`};
 const srv=()=>`<h1>Servers</h1><p class="sub">Total disk and RAM per server, rounded · grouped by instance</p><div class="sv">${SV.map(svCard).join("")}</div>`;
@@ -98,7 +119,7 @@ if(F.cat!=="All")h+=`<div class="fl"><span class="lb2">Vendor</span>${ch("vendor
 h+=`<h2>${rows.length} result${rows.length===1?"":"s"}<button class="fc" data-f="reset|1">Clear filters</button></h2>`;
 h+=`<div class="card"><table><thead><tr><th>Instance</th><th>Type</th><th>Name</th><th>Host</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr data-g="${r.env}" style="cursor:pointer"><td>${r.env}<div class="mu m">${M[r.env][0]}</div></td><td><span class="c">${r.cat}</span>${r.m?`<span class="c ac">${r.m}</span>`:""}</td><td>${r.nm} ${chips(r)}</td><td>${cp(r.host)}</td><td class="mu">${r.d}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">No matches</td></tr>'}</tbody></table></div>`;
 return h}
-function R(){if(!["Overview","Explorer","Servers","APIs"].includes(cur)&&!E[cur])cur="Overview";nav();const s=$("q").value.trim();$("v").innerHTML=s?srch(s):(cur==="Overview"?over():cur==="Explorer"?expl():cur==="Servers"?srv():cur==="APIs"?api():inst(cur))}
+function R(){if(!["Overview","Explorer","Servers","APIs"].includes(cur)&&!E[cur])cur="Overview";nav();const s=$("q").value.trim();$("v").innerHTML=s?srch(s):(cur==="Overview"?over():cur==="Explorer"?expl():cur==="Servers"?srv():cur==="APIs"?api():inst(cur));mob()}
 document.addEventListener("click",e=>{
 if(e.target.closest("#apb")){const p=$("ap");p.hidden=!p.hidden;$("apb").setAttribute("aria-expanded",!p.hidden);return}
 if(e.target.closest("#ap"))return;
@@ -109,6 +130,7 @@ const g=e.target.closest("[data-g]");if(g){cur=g.dataset.g;$("q").value="";R();w
 $("q").addEventListener("input",R);
 document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("q")&&document.activeElement.tagName!=="SELECT"){e.preventDefault();$("q").focus()}if(e.key==="Escape"){$("q").value="";$("q").blur();R()}});
 
+function mob(){document.querySelectorAll("#v table").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.replace("Host / Endpoint","Host"));t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(h[i]&&c.colSpan<2)c.setAttribute("data-l",h[i])}))})}
 const API_URL="https://script.google.com/macros/s/AKfycbyEY1KboW6i_bWcQSV4Dy6JtPXjJ2Qjm-8UeBNppQmYqDVILGDVGr8JIUwbyW6bPbQ/exec",API_TOKEN="kccl-xyz-123",CK="kccl-dash-data";
 let lastT=0;
 const sy=v=>String(v==null?"":v).trim().toUpperCase()==="Y";
